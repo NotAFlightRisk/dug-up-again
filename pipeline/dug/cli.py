@@ -4,9 +4,14 @@ import sys
 import time
 from pathlib import Path
 
-import sentry_sdk
-
 from dug import archive, build, export, extract, ordnance, store
+
+
+def wanted(kind: str, year: str | None):
+    """A year's months, or all of them, and where each one's extract goes"""
+    for month, etag in archive.months(kind).items():
+        if not year or month.startswith(year):
+            yield month, etag, store.extract_path(kind, month, etag)
 
 
 def fetch(year: str | None):
@@ -14,24 +19,20 @@ def fetch(year: str | None):
     db = store.connect()
     for kind in extract.KINDS:
         have = store.listed(db, f'{kind}/*.parquet')
-        for month, etag in archive.months(kind).items():
-            path = store.extract_path(kind, month, etag)
-            if path in have or (year and not month.startswith(year)):
+        for month, etag, path in wanted(kind, year):
+            if path in have:
                 continue
             began = time.monotonic()
             rows = extract.month(db, kind, month, etag, path)
             print(f'{kind} {month}: {rows:,} rows, {time.monotonic() - began:.0f}s', flush=True)
 
 
-def assemble(out: Path):
+def assemble(out: Path, year: str | None):
     """Turns the extracts into everything the site shows"""
     out.mkdir(parents=True, exist_ok=True)
     db = store.connect(out / 'build.duckdb', preserve_insertion_order=False)
     db.execute('install spatial; load spatial; install excel; load excel')
-    current = {
-        kind: [store.extract_path(kind, *found) for found in archive.months(kind).items()]
-        for kind in extract.KINDS
-    }
+    current = {kind: [path for *_, path in wanted(kind, year)] for kind in extract.KINDS}
     strangers = build.works(db, current['permit'], current['section_58'])
     usrns, points = (ordnance.download(name, out / 'ordnance') for name in ordnance.FORMATS)
     build.places(db, next(usrns.glob('*.gpkg')), points)
@@ -55,18 +56,22 @@ def summarise(month: str, totals: dict, strangers: list):
 
 
 def main():
-    sentry_sdk.init(os.environ.get('SENTRY_DSN'))
+    if dsn := os.environ.get('SENTRY_DSN'):
+        import sentry_sdk
+
+        sentry_sdk.init(dsn)
     parser = argparse.ArgumentParser(prog='dug')
     commands = parser.add_subparsers(dest='command', required=True)
     fetching = commands.add_parser('fetch', help=fetch.__doc__)
-    fetching.add_argument('--year')
     building = commands.add_parser('build', help=assemble.__doc__)
     building.add_argument('--out', type=Path, default=Path('out'))
+    for command in (fetching, building):
+        command.add_argument('--year', help='just the one, rather than all of them')
     options = parser.parse_args()
     if options.command == 'fetch':
         fetch(options.year)
     else:
-        assemble(options.out)
+        assemble(options.out, options.year)
     return 0
 
 

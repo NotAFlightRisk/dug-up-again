@@ -7,6 +7,8 @@ import urllib.request
 
 import duckdb
 
+from dug.extract import KINDS
+
 API = 'https://api.cloudflare.com/client/v4'
 STORE = os.environ.get('DUG_STORE', 'store').rstrip('/')
 KEEPS = 6 * 60 * 60
@@ -30,7 +32,8 @@ def connect(path=':memory:', **config) -> duckdb.DuckDBPyConnection:
             """
         )
     else:
-        os.makedirs(STORE, exist_ok=True)
+        for kind in KINDS:
+            os.makedirs(f'{STORE}/{kind}', exist_ok=True)
     return db
 
 

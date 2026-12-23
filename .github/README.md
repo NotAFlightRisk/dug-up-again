@@ -54,10 +54,10 @@ The Python for the first two is in [`pipeline/`](../pipeline), and you can run i
 
 ```bash
 uv run --project pipeline dug fetch --year 2026
-uv run --project pipeline dug build
+uv run --project pipeline dug build --year 2026
 ```
 
-There are three files to edit by hand. New company codes turn up in the run's summary, and go in [`companies.yml`](../pipeline/dug/companies.yml). Council names that need a fix go in [`councils.yml`](../pipeline/dug/councils.yml). And [`suppress.yml`](../pipeline/dug/suppress.yml) hides a flag that somebody's disputed.
+There are three files to edit by hand. New company codes turn up in the run's summary, and go in [`companies.yml`](../pipeline/dug/companies.yml). Councils with an odd name or code go in [`councils.yml`](../pipeline/dug/councils.yml). And [`suppress.yml`](../pipeline/dug/suppress.yml) hides a flag that somebody's disputed.
 
 ---
 
