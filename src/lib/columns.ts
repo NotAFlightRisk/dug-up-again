@@ -45,7 +45,7 @@ export const companyColumns: Column<CompanyRow>[] = [
     href: ([name]) => `/company/${slug(name)}`,
     colour: ([, type]) => type
   },
-  { label: 'Type', value: ([, type]) => TYPES[type] },
+  { label: 'Type', value: ([, type]) => TYPES[type], spare: true },
   ...judged<CompanyRow>(([, , works, judged, longer, late]) => ({ works, judged, longer, late }))
 ];
 

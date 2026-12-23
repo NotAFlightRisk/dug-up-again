@@ -8,6 +8,8 @@
     note?: (row: Row) => string | undefined;
     colour?: (row: Row) => string;
     csvOnly?: boolean;
+    /** Only shows when there's room */
+    spare?: boolean;
   };
 </script>
 
@@ -58,13 +60,13 @@
 
 <div class="scroll">
   <table>
-    <caption>{caption}</caption>
+    <caption><span>{caption}</span></caption>
     <thead>
       <tr>
         {#if ranked}<th class="rank"><span class="visually-hidden">Rank</span></th>{/if}
         {#each seen as column, i (column.label)}
           <th
-            class={{ figure: figure(column) }}
+            class={{ figure: figure(column), spare: column.spare }}
             aria-sort={by === i ? (down ? 'descending' : 'ascending') : undefined}
           >
             <button type="button" onclick={() => sort(i)}>{column.label}</button>
@@ -79,7 +81,12 @@
           {#each seen as column (column.label)}
             {const link = $derived(column.href?.(row))}
             {const text = $derived(column.show?.(row) ?? column.value(row))}
-            <td class={[column.colour?.(row), { figure: figure(column), coloured: column.colour }]}>
+            <td
+              class={[
+                column.colour?.(row),
+                { figure: figure(column), coloured: column.colour, spare: column.spare }
+              ]}
+            >
               {#if link}<a href={link} rel="external">{text}</a>{:else}{text}{/if}
               {#if column.note}<small>{column.note(row)}</small>{/if}
             </td>
@@ -119,6 +126,13 @@
     padding-bottom: var(--space-3);
     text-align: left;
     color: var(--text-muted);
+
+    span {
+      position: sticky;
+      left: 0;
+      display: inline-block;
+      max-width: calc(100vw - 2 * var(--gutter));
+    }
   }
 
   th {
@@ -196,5 +210,24 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+
+  @media (max-width: 45rem) {
+    .spare {
+      display: none;
+    }
+
+    :is(thead, tbody) {
+      font-size: var(--step--1);
+    }
+
+    td,
+    th button {
+      padding-right: var(--space-2);
+    }
+
+    .rank {
+      width: 1.75rem;
+    }
   }
 </style>

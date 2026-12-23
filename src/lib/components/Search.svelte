@@ -74,7 +74,7 @@
       name="q"
       type="text"
       role="combobox"
-      placeholder={large ? 'Princess Crescent, or N4 2HH' : 'Street or postcode'}
+      placeholder={large ? 'Abbey Road, or NW8 9AY' : 'Street or postcode'}
       autocomplete="off"
       spellcheck="false"
       enterkeyhint="search"

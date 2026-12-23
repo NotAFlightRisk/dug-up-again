@@ -109,7 +109,7 @@
   }
 
   .councils {
-    columns: 13rem;
+    columns: 10rem;
     column-gap: var(--space-5);
     padding: 0;
     list-style: none;
