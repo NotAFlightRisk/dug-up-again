@@ -43,7 +43,7 @@ Spotted something wrong? Email [hey@peng.ly](mailto:hey@peng.ly) with a link to 
 
 ## How the data gets here
 
-The [🕳️ Data](./workflows/data.yml) workflow runs on the 2nd of each month:
+The [🕳️ Data](./workflows/data.yml) workflow runs on the 7th of each month:
 
 1. It streams every new or republished month from Street Manager, and keeps what it needs as Parquet in a private R2 bucket
 2. DuckDB counts everything, with street shapes from OS Open USRN and postcodes from Code-Point Open

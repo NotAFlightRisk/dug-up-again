@@ -2,7 +2,7 @@ name: 🕳️ Data
 
 on:
   schedule:
-    - cron: '17 5 2 * *'
+    - cron: '17 5 7 * *'
   push:
     branches: [main]
     paths:
