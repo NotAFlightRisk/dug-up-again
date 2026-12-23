@@ -165,7 +165,13 @@
     }
   }
 
+  section :global(.track) {
+    cursor: pointer;
+  }
+
   .picked {
+    grid-column: 1 / -1;
+    margin-block: var(--space-2) var(--space-4);
     padding: var(--space-4);
     background: var(--surface-sunk);
     border: 1px solid var(--rule);

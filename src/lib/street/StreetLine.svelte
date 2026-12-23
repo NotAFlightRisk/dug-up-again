@@ -62,4 +62,10 @@
     color: var(--text-muted);
     font-size: var(--step--1);
   }
+
+  @media (max-width: 55rem) {
+    svg {
+      max-height: 9rem;
+    }
+  }
 </style>

@@ -114,6 +114,11 @@
     line-height: 1.2;
   }
 
+  .road .who span:first-child::after {
+    content: ' (not counted)';
+    font-weight: 450;
+  }
+
   .tally {
     font-size: var(--step-1);
     font-stretch: var(--narrow);
@@ -133,7 +138,7 @@
     width: max(3px, calc(var(--n, 1) * 100% / var(--span)));
     height: 82%;
     background: var(--type);
-    mix-blend-mode: multiply;
+    box-shadow: -1px 0 var(--surface);
     transform-origin: bottom;
   }
 
@@ -142,16 +147,19 @@
   }
 
   .major {
+    z-index: 1;
     height: 60%;
     background: color-mix(in oklab, var(--type), white 12%);
   }
 
   .standard {
+    z-index: 2;
     height: 44%;
     background: color-mix(in oklab, var(--type), white 22%);
   }
 
   .minor {
+    z-index: 3;
     height: 30%;
     background: color-mix(in oklab, var(--type), white 32%);
   }
@@ -175,6 +183,7 @@
   }
 
   :global(.picked-bar) {
+    z-index: 4;
     outline: 2px solid var(--text);
     outline-offset: 1px;
   }

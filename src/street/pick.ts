@@ -26,7 +26,7 @@ function where(at: string) {
   return map;
 }
 
-/** Lets you tap anywhere along a row to see the nearest work, copied from its line in the table */
+/** Lets you tap anywhere along a row to open the nearest work under it, copied from its line in the table */
 export function pickable(board: HTMLElement, panel: HTMLElement) {
   let chosen: HTMLElement | undefined;
 
@@ -47,8 +47,13 @@ export function pickable(board: HTMLElement, panel: HTMLElement) {
       step(bar.previousElementSibling, 'Earlier'),
       step(bar.nextElementSibling, 'Later')
     );
-    panel.replaceChildren(list, steps);
+    const row = bar.closest('.row')!;
+    const { top } = row.getBoundingClientRect();
+    row.append(panel);
     panel.hidden = false;
+    panel.replaceChildren(list, steps);
+    scrollBy(0, row.getBoundingClientRect().top - top);
+    panel.scrollIntoView({ block: 'nearest' });
   }
 
   function step(bar: Element | null, label: string) {
@@ -59,8 +64,8 @@ export function pickable(board: HTMLElement, panel: HTMLElement) {
     button.disabled = !bar;
     button.onclick = () => {
       choose(bar as HTMLElement);
-      const same = [...panel.querySelectorAll('button')].find((each) => each.textContent === label);
-      same?.focus();
+      const usable = [...panel.querySelectorAll<HTMLElement>('button:enabled')];
+      (usable.find((each) => each.textContent === label) ?? usable[0])?.focus();
     };
     return button;
   }

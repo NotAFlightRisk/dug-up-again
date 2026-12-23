@@ -18,9 +18,12 @@ const search = find('search');
 search.replaceChildren();
 mount(Search, { target: search });
 
-const latest = document.createElement('p');
-latest.textContent = `This goes up to the end of ${monthName(import.meta.env.MONTH)}. Works that are still going get added once they've finished.`;
-find('picked').before(latest);
+const said = find('headline').querySelector('span')!;
+said.textContent = said.textContent!.replace(/(\d) (k?m) /, '$1\xa0$2 ');
+
+const hint = document.createElement('p');
+hint.textContent = `Tap a bar to see what it was. This goes up to the end of ${monthName(import.meta.env.MONTH)}, and works that are still going get added once they've finished.`;
+find('picked').before(hint);
 
 pickable(find('board'), find('picked'));
 sayIfUsual(find('usual'));
