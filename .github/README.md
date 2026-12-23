@@ -31,7 +31,7 @@ It can't tell you what's coming up next, and it only covers England, since Scotl
 
 The [about page](https://dugup.peng.ly/about) has the long version, but in short:
 
-- A work is one job by one utility company on one street, once it's started. It counts once, however many permits and follow-up visits it needed
+- A work is one job by one utility company on one street, once it's finished. It counts once, however many permits and follow-up visits it needed
 - The council's own roadworks are shown in grey, and aren't in the counts
 - "Back again" is a work that started within 30 m and 30 days of where a different company had finished
 - "Longer than first permitted" is a work that took more days than its first permit allowed. Emergency and urgent works aren't judged, as they start before there's a permit

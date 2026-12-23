@@ -70,7 +70,11 @@ async function byName(query: string): Promise<Found> {
 async function byPostcode(district: string, rest: string): Promise<Found> {
   const file = await live<District>(`postcode/${district}`).catch(() => null);
   const near = file?.near[rest];
-  if (!near) return { hits: [], problem: "That postcode isn't one of England's." };
+  if (!near)
+    return {
+      hits: [],
+      problem: 'There are no streets on record near that postcode. This only covers England.'
+    };
   const hits = near.map((i) => {
     const [usrn, name, place, works] = file.streets[i];
     return { usrn, name, place, council: '', works };

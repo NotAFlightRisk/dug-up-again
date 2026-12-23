@@ -126,6 +126,24 @@ def test_a_work_counts_once_and_its_follow_ups_not_at_all(count):
     assert ask("select count(*) from works where kind = 'follow_up'") == [(1,)]
 
 
+def test_a_work_that_outlives_its_council_counts_once_under_the_new_one(count):
+    ask = count(
+        [
+            stop('job', WATER, 0, 1),
+            stop('job', WATER, 5, 6, permit='job-02', council='5420', council_name='Haringey'),
+        ]
+    )
+    assert ask('select work, council from openings') == [('job', '5420')]
+
+
+def test_works_finished_before_the_records_start_are_left_out(count):
+    before = (dt.date(2020, 6, 30) - THURSDAY).days
+    ask = count(
+        [stop('filed late', WATER, before, before), stop('just in', GAS, before, before + 1)]
+    )
+    assert ask('select work from openings') == [('just in',)]
+
+
 def test_back_again_is_somebody_else_nearby_and_soon(count):
     ask = count(
         [

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
-  import { count, number, streetPath } from '../format.ts';
+  import { count, streetPath } from '../format.ts';
   import { find, type Found, type Hit } from '../search.ts';
 
   let { large = false, asked = '' }: { large?: boolean; asked?: string } = $props();
@@ -118,7 +118,7 @@
       </li>
     {/each}
     {#if found.hits.length > SHOWN}<li role="presentation" class="note">
-        That's {SHOWN} of {number(found.hits.length)}. Add the town or council to narrow it down.
+        There are more than these. Add the town or council to narrow it down.
       </li>{/if}
   </ul>
   {#if open && found.problem}<p role="status">{found.problem}</p>{/if}

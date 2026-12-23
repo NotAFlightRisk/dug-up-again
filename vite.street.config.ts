@@ -5,14 +5,16 @@ import { data } from './src/lib/server/data.ts';
 import type { Meta } from './src/lib/types.ts';
 import { env } from './vite.config.ts';
 
-/** Sets how many days the timelines cover, which goes up every month */
-const span = {
-  name: 'span',
+/** Fills in the month the data goes up to, and how many days that makes the timelines */
+const upTo = {
+  name: 'up-to',
   enforce: 'pre' as const,
   async transform(code: string, id: string) {
-    if (!id.endsWith('app.css')) return;
+    if (!/app\.css$|street\/client\.ts$/.test(id)) return;
     const { month } = await data<Meta>('meta');
-    return code.replace(/--span: \d+/, `--span: ${daysTo(month)}`);
+    return code
+      .replace(/--span: \d+/, `--span: ${daysTo(month)}`)
+      .replace('import.meta.env.MONTH', JSON.stringify(month));
   }
 };
 
@@ -33,7 +35,7 @@ export default defineConfig({
       configFile: false,
       compilerOptions: { cssHash: ({ name }) => `s-${name.toLowerCase()}` }
     }),
-    span,
+    upTo,
     styles
   ],
   publicDir: false,

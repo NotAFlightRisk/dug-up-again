@@ -46,11 +46,20 @@ export async function publisher(name: string, { site, store, siteKeys, storeKeys
       return put(key, png, { 'Content-Type': 'image/png' });
     },
     remove: pages.remove,
-    gone: () => Object.keys(before).filter((id) => !(id in after)),
+    /** What's no longer in the data, unless that's so much of it that the data must be broken */
+    gone() {
+      const [known, lost] = [
+        Object.keys(before),
+        Object.keys(before).filter((id) => !(id in after))
+      ];
+      if (lost.length > known.length / 10)
+        throw new Error(`${name} is missing ${lost.length} of its ${known.length} files`);
+      totals.removed = lost.length;
+      return lost;
+    },
     /** Saves how far it got. Until everything's done, whatever's left keeps its old entry */
     async finish(done: boolean) {
       const manifest = JSON.stringify(done ? after : { ...before, ...after });
-      if (done) totals.removed = Object.keys(before).filter((id) => !(id in after)).length;
       await notes.write(`manifest/${name}.json.gz`, gzipSync(manifest), {});
       return totals;
     }

@@ -25,14 +25,14 @@
   <section id="counts">
     <h2>What counts as a work</h2>
     <p>
-      One job by one company on one street, once it's actually started. It only counts once, however
-      many permits it needed. That's repairs, new pipes and cables, connections, disconnections, and
+      One job by one company on one street, once it's finished. It only counts once, however many
+      permits it needed. That's repairs, new pipes and cables, connections, disconnections, and
       anything a council has licensed somebody else to dig.
     </p>
     <p>
       Going by that there have been {number(meta.works)} since July 2020, out of {number(
         meta.recorded
-      )} records of works starting. The rest are here too, but they're left out of the counts:
+      )} works on record. The rest are here too, but they're left out of the counts:
     </p>
     <ul>
       <li>

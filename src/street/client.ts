@@ -1,6 +1,7 @@
 import { mount } from 'svelte';
 import '../app.css';
 import Search from '../lib/components/Search.svelte';
+import { monthName } from '../lib/format.ts';
 import { loadPlausible, track } from '../lib/plausible.ts';
 import { catchErrors } from '../lib/report.ts';
 import '../lib/street/StreetPage.svelte';
@@ -16,6 +17,10 @@ const find = <T extends HTMLElement>(name: string) => document.querySelector<T>(
 const search = find('search');
 search.replaceChildren();
 mount(Search, { target: search });
+
+const latest = document.createElement('p');
+latest.textContent = `This goes up to the end of ${monthName(import.meta.env.MONTH)}. Works that are still going get added once they've finished.`;
+find('picked').before(latest);
 
 pickable(find('board'), find('picked'));
 sayIfUsual(find('usual'));

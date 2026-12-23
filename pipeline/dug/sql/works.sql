@@ -45,7 +45,8 @@ left join calendar last on last.day = g.first_end;
 -- a work's permits count once, judged on the last one it stopped under
 create or replace table openings as
 select
-  work, usrn, council, firm, type,
+  work, usrn, firm, type,
+  arg_max(council, event_time) as council,
   year(min(started)) as year,
   arg_max(allowed is not null, event_time) as judged,
   coalesce(arg_max(longer, event_time), false) as longer,
