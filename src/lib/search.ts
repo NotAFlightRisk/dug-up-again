@@ -1,3 +1,5 @@
+import { live } from './live.ts';
+
 export type Hit = { usrn: number; name: string; place: string; council: string; works: number };
 export type Found = { hits: Hit[]; far?: boolean; problem?: string };
 type Entry = [usrn: number, name: string, place: string, council: number, works: number];
@@ -10,21 +12,6 @@ type District = {
 
 const POSTCODE = /^([a-z]{1,2}\d[a-z\d]?) ?(\d[a-z]{2})$/i;
 const MOST_FILES = 5;
-
-const files = new Map<string, Promise<unknown>>();
-
-/** Each file's only fetched once, unless it failed */
-function load<T>(name: string): Promise<T> {
-  const known = files.get(name);
-  if (known) return known as Promise<T>;
-  const fresh = fetch(`/data/${name}.json`).then((response) => {
-    if (!response.ok) throw new Error(`${name} answered ${response.status}`);
-    return response.json();
-  });
-  fresh.catch(() => files.delete(name));
-  files.set(name, fresh);
-  return fresh;
-}
 
 /** The same squashing the pipeline sorted the names by */
 export const normalise = (text: string) =>
@@ -47,11 +34,11 @@ export function before(starts: string[], name: string) {
 }
 
 async function starting(prefix: string) {
-  const { starts, councils } = await load<Index>('search/index');
+  const { starts, councils } = await live<Index>('search/index');
   const first = Math.max(before(starts, prefix) - 1, 0);
   const last = Math.min(before(starts, `${prefix}~`), first + MOST_FILES);
   const wanted = Array.from({ length: Math.max(last - first, 1) }, (_, i) => first + i);
-  const entries = await Promise.all(wanted.map((i) => load<Entry[]>(`search/${i}`)));
+  const entries = await Promise.all(wanted.map((i) => live<Entry[]>(`search/${i}`)));
   return entries
     .flat()
     .map(([usrn, name, place, council, works]) => ({
@@ -81,7 +68,7 @@ async function byName(query: string): Promise<Found> {
 }
 
 async function byPostcode(district: string, rest: string): Promise<Found> {
-  const file = await load<District>(`postcode/${district}`).catch(() => null);
+  const file = await live<District>(`postcode/${district}`).catch(() => null);
   const near = file?.near[rest];
   if (!near) return { hits: [], problem: "That postcode isn't one of England's." };
   const hits = near.map((i) => {

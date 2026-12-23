@@ -1,23 +1,25 @@
 <script lang="ts">
-  import { count, streetPath } from '../format.ts';
+  import { onMount, untrack } from 'svelte';
+  import { count, number, streetPath } from '../format.ts';
   import { find, type Found, type Hit } from '../search.ts';
 
-  let { large = false }: { large?: boolean } = $props();
+  let { large = false, asked = '' }: { large?: boolean; asked?: string } = $props();
 
-  const SHOWN = 8;
+  const SHOWN = 20;
   const id = $props.id();
+  let input: HTMLInputElement;
 
-  let query = $state('');
-  let open = $state(false);
+  let query = $state(untrack(() => asked));
+  let open = $state(untrack(() => Boolean(asked)));
   let active = $state(-1);
   let found: Found = $state({ hits: [] });
-  let asked = 0;
+  let turns = 0;
 
   const shown = $derived(found.hits.slice(0, SHOWN));
   const expanded = $derived(open && shown.length > 0);
 
   async function ask() {
-    const turn = ++asked;
+    const turn = ++turns;
     if (query.trim().length < 3) {
       found = { hits: [] };
       return;
@@ -27,16 +29,25 @@
       problem: "The street list didn't load. Try again in a minute."
     }));
     // a slow answer to an older question loses to a newer one
-    if (turn === asked) found = answer;
+    if (turn === turns) found = answer;
   }
+
+  // somebody searched before the scripts turned up
+  onMount(() => {
+    if (query) ask();
+  });
 
   const go = ({ usrn, name, place }: Hit) => location.assign(streetPath(usrn, name, place));
 
   async function submit(event: SubmitEvent) {
     event.preventDefault();
     await ask();
-    const hit = shown[Math.max(active, 0)];
-    if (hit) go(hit);
+    const hit = shown.length === 1 ? shown[0] : shown[active];
+    if (hit) return go(hit);
+    // there's a choice to make, and pressing enter again takes the first
+    input.focus();
+    open = true;
+    active = shown.length ? 0 : -1;
   }
 
   function keys(event: KeyboardEvent) {
@@ -46,6 +57,7 @@
       // -1 is the input itself, so the arrows wrap round through it
       const slots = shown.length + 1;
       active = ((active + 1 + (event.key === 'ArrowDown' ? 1 : -1) + slots) % slots) - 1;
+      document.getElementById(`${id}-${active}`)?.scrollIntoView({ block: 'nearest' });
     } else if (event.key === 'Escape') {
       if (!expanded) query = '';
       open = false;
@@ -71,6 +83,7 @@
       aria-controls="{id}-list"
       aria-activedescendant={expanded && active >= 0 ? `${id}-${active}` : undefined}
       bind:value={query}
+      bind:this={input}
       onfocus={() => (open = true)}
       onblur={() => (open = false)}
       oninput={() => {
@@ -104,6 +117,9 @@
         <span class="works">{count(hit.works, 'work')}</span>
       </li>
     {/each}
+    {#if found.hits.length > SHOWN}<li role="presentation" class="note">
+        That's {SHOWN} of {number(found.hits.length)}. Add the town or council to narrow it down.
+      </li>{/if}
   </ul>
   {#if open && found.problem}<p role="status">{found.problem}</p>{/if}
 </form>
@@ -112,6 +128,7 @@
   form {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
   }
 
@@ -183,8 +200,13 @@
     list-style: none;
   }
 
-  ul[hidden] {
-    display: none;
+  ul {
+    max-height: min(26rem, 60vh);
+    overflow-y: auto;
+
+    &[hidden] {
+      display: none;
+    }
   }
 
   p {

@@ -1,16 +1,21 @@
 type Steps = number[];
 type Usual = { here: Steps; england: Steps };
 
-/** How many out of a hundred streets a figure beats */
-export const beats = (steps: Steps, figure: number) => steps.filter((step) => step < figure).length;
+/** Which way most streets are from a figure, and how many in a hundred that is */
+function rank(steps: Steps, figure: number) {
+  const below = steps.filter((step) => step < figure).length;
+  const above = steps.filter((step) => step > figure).length;
+  const share = Math.max(below, above);
+  return { way: share < 50 ? 'normal' : below > above ? 'busier' : 'quieter', share };
+}
 
 export function compare({ here, england }: Usual, figure: number, council: string) {
-  const [local, wide] = [beats(here, figure), beats(england, figure)];
-  const says = (share: number) =>
-    share >= 50 ? `busier than ${share}%` : `quieter than ${100 - share}%`;
-  const same = local >= 50 === wide >= 50;
-  const rest = same ? `and ${says(wide).split(' ').at(-1)}` : `but ${says(wide)}`;
-  return `${says(local)} of streets in ${council}, ${rest} in England.`;
+  const [local, wide] = [rank(here, figure), rank(england, figure)];
+  const says = ({ way, share }: typeof local, where: string) =>
+    way === 'normal' ? `about normal for ${where}` : `${way} than ${share}% of streets in ${where}`;
+  if (local.way !== wide.way) return `${says(local, council)}, but ${says(wide, 'England')}.`;
+  const rest = wide.way === 'normal' ? 'the rest of England' : `${wide.share}% in England`;
+  return `${says(local, council)}, and ${rest}.`;
 }
 
 /** Fills in how a street compares, as the answer moves every month and the page doesn't */
