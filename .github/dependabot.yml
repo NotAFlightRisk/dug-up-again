@@ -52,14 +52,3 @@ updates:
     commit-message:
       prefix: 'chore'
       include: 'scope'
-
-  - package-ecosystem: 'docker'
-    directory: '/'
-    schedule:
-      interval: 'weekly'
-    labels:
-      - 'dependencies'
-      - 'docker'
-    commit-message:
-      prefix: 'chore'
-      include: 'scope'

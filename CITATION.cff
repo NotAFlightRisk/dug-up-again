@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use these figures, please cite them as below, along with Street Manager.
+type: dataset
+title: Dug Up Again
+abstract: >-
+  Every utility work on every street in England since July 2020, counted by
+  street, company and council from the permits in the Department for
+  Transport's Street Manager.
+authors:
+  - name: NotAFlightRisk
+url: https://dugup.peng.ly
+repository-code: https://github.com/NotAFlightRisk/dug-up-again
+license: MIT
+keywords:
+  - roadworks
+  - street-works
+  - street-manager
+  - england
+  - open-data

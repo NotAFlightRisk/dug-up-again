@@ -23,8 +23,8 @@ body:
       label: Steps to reproduce
       description: The smallest set of steps that reliably triggers it.
       placeholder: |
-        1. Run '...'
-        2. Send a request to '...'
+        1. Go to /street/...
+        2. Tap on '...'
         3. See error
     validations:
       required: true
@@ -33,21 +33,19 @@ body:
     id: version
     attributes:
       label: Version
-      description: Which version are you on? (release tag, commit SHA, or Docker tag)
+      description: A release tag or commit SHA, if it isn't the live site.
       placeholder: 1.2.3
     validations:
-      required: true
+      required: false
 
   - type: dropdown
     id: install-method
     attributes:
       label: How are you running it?
       options:
-        - The hosted app
-        - Docker
-        - Self-hosted from source
-        - Vercel or similar
-        - Other
+        - The live site
+        - On my own machine
+        - On my own Cloudflare account
     validations:
       required: true
 

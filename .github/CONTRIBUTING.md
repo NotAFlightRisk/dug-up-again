@@ -34,10 +34,10 @@ There's a bit more detail in the [Development](./README.md#development) section 
 2. **Fork it**, and branch off `main`. Name it something descriptive, like `fix/timeout-handling`.
 3. **Keep it focused.** One logical change per PR, please.
 4. **Add tests** covering the new behaviour.
-5. **Run `npm run check`, `npm run format:check` and `npm test`** before you push, plus `uv run --project pipeline pytest` if you touched the pipeline.
+5. **Run `npm run check`, `npm run format:check` and `npm test`** before you push, plus `uv run --project pipeline pytest pipeline` if you touched the pipeline.
 6. **Open the PR**, fill in the template, and link the issue it closes.
 
-Dont worry about getting it perfect first time, we're happy to help get it over the line.
+Don't worry about getting it perfect first time, we're happy to help get it over the line.
 
 ---
 
