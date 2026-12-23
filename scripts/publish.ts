@@ -48,6 +48,9 @@ async function streets() {
   return totals;
 }
 
+const cardFor = (name: string) =>
+  name.startsWith('council/') && `card/${name.replace('.json', '.png')}`;
+
 /** The files behind the search, the tables and everything else, with a picture for each council */
 async function data() {
   const out = await publisher('data', options);
@@ -59,16 +62,16 @@ async function data() {
       const body = readFileSync(`${folder}/data/${name}`);
       return out.ifNew(name, body, built.EDITION, async () => {
         await out.text(`data/${name}`, 'application/json', body);
-        const [, council] = name.match(/^council\/(.+)\.json$/) ?? [];
-        if (council)
-          await out.picture(
-            `card/council/${council}.png`,
-            built.councilCard(JSON.parse(body.toString()))
-          );
+        const card = cardFor(name);
+        if (card) await out.picture(card, built.councilCard(JSON.parse(body.toString())));
       });
     }
   );
-  await each(out.gone(), 8, (name) => out.remove(`data/${name}`));
+  await each(out.gone(), 8, async (name) => {
+    await out.remove(`data/${name}`);
+    const card = cardFor(name);
+    if (card) await out.remove(card);
+  });
   return out.finish(true);
 }
 

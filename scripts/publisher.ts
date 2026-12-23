@@ -54,6 +54,8 @@ export async function publisher(name: string, { site, store, siteKeys, storeKeys
       ];
       if (lost.length > known.length / 10)
         throw new Error(`${name} is missing ${lost.length} of its ${known.length} files`);
+      // blank, so that one which comes back gets written again
+      for (const id of lost) before[id] = '';
       totals.removed = lost.length;
       return lost;
     },

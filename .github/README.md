@@ -50,7 +50,7 @@ The [🕳️ Data](./workflows/data.yml) workflow runs on the 7th of each month:
 3. Each street's page and picture goes to a public R2 bucket, but only if something on it has changed
 4. The rest of the site is built from the new numbers and deployed
 
-The Python for the first two is in [`pipeline/`](../pipeline), and you can run it without a Cloudflare account. The whole archive is about 75 GB of downloads, so try a single year:
+The Python for the first two is in [`pipeline/`](../pipeline), and you can run it without a Cloudflare account. The whole archive is about 75 GB of downloads, so this only does one year:
 
 ```bash
 uv run --project pipeline dug fetch --year 2026
