@@ -73,7 +73,7 @@ It's all static, so there's no server or Worker code to pay for. The site is Wor
 
 The first run writes about 800,000 files, and the free tier has a million writes a month. Changing `EDITION` in [`render.ts`](../src/street/render.ts) writes them all again, so don't do that twice in a month.
 
-Each [release](https://github.com/NotAFlightRisk/dug-up-again/releases) has the built site as `site.zip`, minus the street pages, as there are 3 GB of them.
+Each [release](https://github.com/NotAFlightRisk/dug-up-again/releases) has the built site as `site.zip`. The street pages and the data for the search aren't in it, as they come to 4 GB.
 
 ---
 
