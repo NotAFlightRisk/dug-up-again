@@ -55,7 +55,7 @@ def summarise(month: str, totals: dict, strangers: list):
 
 
 def main():
-    sentry_sdk.init(os.environ.get('SENTRY_DSN'), send_default_pii=False)
+    sentry_sdk.init(os.environ.get('SENTRY_DSN'))
     parser = argparse.ArgumentParser(prog='dug')
     commands = parser.add_subparsers(dest='command', required=True)
     fetching = commands.add_parser('fetch', help=fetch.__doc__)
