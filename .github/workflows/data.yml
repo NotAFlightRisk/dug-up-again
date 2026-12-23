@@ -1,0 +1,41 @@
+name: 🕳️ Data
+
+on:
+  schedule:
+    - cron: '17 5 2 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+env:
+  DUG_STORE: s3://dug-up-again-store
+
+jobs:
+  fetch:
+    name: 📥 Permits from ${{ matrix.year }}
+    if: github.repository_owner == 'NotAFlightRisk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - name: Extract the months that are new or republished
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          YEAR: ${{ matrix.year }}
+        run: uv run --project pipeline --no-dev dug fetch --year "$YEAR"
