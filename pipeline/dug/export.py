@@ -96,15 +96,20 @@ def postcodes(db, out):
 
 
 def normal(db, out):
-    """How busy streets usually are, in a hundred steps, for England and for each council."""
+    """How busy streets usually are, in a hundred steps, for their length and by the count."""
     steps = [i / 100 for i in range(1, 100)]
-    cut = 'list_transform(quantile_cont(density, ?), lambda x: round(x, 1))'
-    busy = (
-        'from streets s join councils c using (council) where s.works > 0 and density is not null'
-    )
-    ((england,),) = db.execute(f'select {cut} {busy}', [steps]).fetchall()
-    for slug, here in db.execute(f'select c.slug, {cut} {busy} group by 1', [steps]).fetchall():
-        save(out, f'normal/{slug}', {'here': here, 'england': england})
+    pages = {}
+    for name, figure in {'rate': 's.density', 'works': 's.works'}.items():
+        cut = f'list_transform(quantile_cont({figure}, ?), lambda x: round(x, 1))'
+        busy = (
+            f'from streets s join councils c using (council) '
+            f'where s.works > 0 and {figure} is not null'
+        )
+        ((england,),) = db.execute(f'select {cut} {busy}', [steps]).fetchall()
+        for slug, here in db.execute(f'select c.slug, {cut} {busy} group by 1', [steps]).fetchall():
+            pages.setdefault(slug, {})[name] = {'here': here, 'england': england}
+    for slug, page in pages.items():
+        save(out, f'normal/{slug}', page)
 
 
 def council_pages(db, out, listed, companies, totals):

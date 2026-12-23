@@ -10,7 +10,7 @@ with flagged as (
   select
     w.usrn,
     list(json_array(
-      w.permit, w.recorded, w.firm, w.type, w.kind, w.category, w.activity, w.surface, w.traffic,
+      w.permit, w.recorded, if(w.firm in (select firm from firm_counts), w.firm, null), w.type, w.kind, w.category, w.activity, w.surface, w.traffic,
       day_number(w.started), day_number(w.ended), day_number(w.planned_start), day_number(w.planned_end),
       w.allowed, coalesce(w.longer, false)::int, coalesce(w.late, false)::int, f.back, f.after,
       st_x(st_pointonsurface(w.geom))::int, st_y(st_pointonsurface(w.geom))::int
