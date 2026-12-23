@@ -1,19 +1,24 @@
 -- Counts behind the league tables, for every mix of year and company type
 
-create or replace table street_counts as
-select usrn, coalesce(year::varchar, 'all') as year, coalesce(type, 'all') as type, count(*) as works
-from openings
-group by grouping sets ((usrn), (usrn, year), (usrn, type), (usrn, year, type));
-
+-- the top hundred streets for England, and fifty for each council
 create or replace table busiest as
+with counted as (
+  select
+    usrn, coalesce(council, 'all') as council, coalesce(year::varchar, 'all') as year,
+    coalesce(type, 'all') as type, count(*) as works
+  from openings
+  group by grouping sets (
+    (usrn), (usrn, year), (usrn, type), (usrn, year, type),
+    (usrn, council), (usrn, council, year), (usrn, council, type), (usrn, council, year, type)
+  )
+)
 select
-  c.*, s.council, s.metres,
-  row_number() over (partition by c.year, c.type order by c.works / s.metres desc, c.usrn) as england,
-  row_number() over (partition by s.council, c.year, c.type order by c.works / s.metres desc, c.usrn) as here
-from street_counts c
+  c.*,
+  row_number() over (partition by c.council, c.year, c.type order by c.works / s.metres desc, usrn) as rank
+from counted c
 join streets s using (usrn)
 where s.metres >= 200
-qualify england <= 100 or here <= 50;
+qualify rank <= if(c.council = 'all', 100, 50);
 
 create or replace table firm_counts as
 select

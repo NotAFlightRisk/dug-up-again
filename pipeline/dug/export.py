@@ -116,7 +116,7 @@ def council_pages(db, out, listed, companies, totals):
     streets = folded(
         db,
         f'select b.council, b.year, b.type, {STREET}, b.works from busiest b {PLACED} '
-        "where b.here <= 50 and (b.year = 'all' or b.year >= '2020') order by b.here",
+        "where b.year = 'all' or b.year >= '2020' order by b.rank",
         3,
     )
     banned = folded(db, 'select council, year, works from banned order by year', 1)
@@ -185,7 +185,7 @@ def tables(db, out):
     busiest = folded(
         db,
         f'select b.year, b.type, {STREET}, b.works from busiest b {PLACED} '
-        "where b.england <= 100 and (b.year = 'all' or b.year >= '2020') order by b.england",
+        "where b.council = 'all' and (b.year = 'all' or b.year >= '2020') order by b.rank",
         2,
     )
     companies = folded(
@@ -204,6 +204,10 @@ def tables(db, out):
                 councils[year][kind].append([name, slug, *counts])
 
     save(out, 'tables/streets', busiest)
+    db.execute(
+        f'copy (select * exclude (shard) from pages where usrn = {busiest["all"]["all"][0][0]}) '
+        f"to '{out}/busiest.json' (format json)"
+    )
     save(out, 'tables/companies', companies['all'])
     save(out, 'tables/councils', councils)
     council_pages(db, out, listed, companies, totals)
