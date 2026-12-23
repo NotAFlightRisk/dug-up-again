@@ -122,6 +122,10 @@ def council_pages(db, out, listed, companies, totals):
     banned = folded(db, 'select council, year, works from banned order by year', 1)
     split = build.load('councils')['successors']
     label = {code: [name, slug] for code, name, slug, _ in listed}
+
+    def known(codes):
+        return [label[str(code)] for code in codes if str(code) in label]
+
     for code, name, slug, official in listed:
         page = {
             'name': name,
@@ -130,10 +134,8 @@ def council_pages(db, out, listed, companies, totals):
             'companies': companies.get(code, {}),
             'streets': streets.get(code, {}),
             'banned': banned.get(code, []),
-            'next': [
-                label[str(to)] for was, to_all in split.items() if str(was) == code for to in to_all
-            ],
-            'before': [label[str(was)] for was, to_all in split.items() if int(code) in to_all],
+            'next': known(split.get(int(code), [])),
+            'before': known(was for was, new in split.items() if int(code) in new),
         }
         save(out, f'council/{slug}', page)
 
