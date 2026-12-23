@@ -15,6 +15,7 @@ node_modules/
 # SvelteKit
 .svelte-kit/
 /build/
+/.street/
 /dist/
 /.vercel/
 /.netlify/

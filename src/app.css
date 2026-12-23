@@ -1,0 +1,185 @@
+@font-face {
+  font-family: Archivo;
+  src: url('/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --surface: #fff;
+  --surface-sunk: #eff2f1;
+  --text: #15181b;
+  --text-muted: #545c63;
+  --rule: #d3d9dc;
+  --rule-strong: var(--text);
+  --shade: #e4e8ea;
+
+  --water: #1d5c87;
+  --gas: #8f5c00;
+  --power: #684a91;
+  --telecoms: #28734a;
+  --other: #6a5a4c;
+  --road: #687076;
+  --on-type: #fff;
+
+  --font: Archivo, system-ui, sans-serif;
+  --narrow: 78%;
+
+  --span: 2344;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --step-4: clamp(1.9rem, 1.1rem + 4vw, 3.5rem);
+  --step-count: clamp(4.5rem, 3rem + 7vw, 6rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+
+  --page: 75rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --measure: 42rem;
+  --radius: 0.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font: 400 100%/1.5 var(--font);
+  color: var(--text);
+  background: var(--surface);
+  accent-color: var(--text);
+  scrollbar-color: var(--road) var(--surface-sunk);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+  word-spacing: 0.06em;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--step-2);
+  font-weight: 750;
+}
+
+h3 {
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--text);
+  color: var(--surface);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--text);
+    color: var(--surface);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.water {
+  --type: var(--water);
+}
+
+.gas {
+  --type: var(--gas);
+}
+
+.power {
+  --type: var(--power);
+}
+
+.telecoms {
+  --type: var(--telecoms);
+}
+
+.other {
+  --type: var(--other);
+}
+
+.road {
+  --type: var(--road);
+}
