@@ -1,0 +1,35 @@
+[project]
+name = "dug"
+version = "0.0.0"
+description = "Turns Street Manager's permit archive into what Dug Up Again shows"
+requires-python = ">=3.13"
+dependencies = [
+    "duckdb>=2.0.1",
+    "pyyaml>=6.0.5",
+    "sentry-sdk>=3.1.0",
+]
+
+[project.scripts]
+dug = "dug.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
