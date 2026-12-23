@@ -3,6 +3,10 @@ name: 🕳️ Data
 on:
   schedule:
     - cron: '17 5 2 * *'
+  push:
+    branches: [main]
+    paths:
+      - 'pipeline/dug/*.yml'
   workflow_dispatch:
 
 permissions:
@@ -92,3 +96,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
         run: npm run upload -- out
+
+  deploy:
+    name: 🚀 Deploy
+    needs: publish
+    permissions:
+      contents: read
+    secrets:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+    uses: ./.github/workflows/deploy.yml # zizmor: ignore[self-repository] actionlint can't read $/ yet

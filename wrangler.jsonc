@@ -1,0 +1,10 @@
+{
+  "name": "dug-up-again",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "dugup.peng.ly/*", "zone_name": "peng.ly" }]
+}
