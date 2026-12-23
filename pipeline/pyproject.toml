@@ -5,6 +5,8 @@ description = "Turns Street Manager's permit archive into what Dug Up Again show
 requires-python = ">=3.13"
 dependencies = [
     "duckdb>=2.0.1",
+    "holidays>=0.111",
+    "numpy>=2.5.5",
     "pyyaml>=6.0.5",
     "sentry-sdk>=3.1.0",
 ]

@@ -12,8 +12,8 @@ STORE = os.environ.get('DUG_STORE', 'store').rstrip('/')
 KEEPS = 6 * 60 * 60
 
 
-def connect(**config) -> duckdb.DuckDBPyConnection:
-    db = duckdb.connect(config=config)
+def connect(path=':memory:', **config) -> duckdb.DuckDBPyConnection:
+    db = duckdb.connect(path, config=config)
     db.execute("set timezone = 'Europe/London'")
     if STORE.startswith('s3://'):
         bucket = STORE.removeprefix('s3://').split('/')[0]

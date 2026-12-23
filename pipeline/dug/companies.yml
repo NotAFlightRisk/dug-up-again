@@ -1,0 +1,248 @@
+# Who's behind each Street Manager code, by what they dig for
+# The Data workflow's summary lists any code that isn't here yet, and counts it as other till it is
+
+water:
+  9100: Anglian Water
+  9101: Northumbrian Water
+  9102: United Utilities
+  9103: Severn Trent Water
+  9104: Southern Water
+  9105: South West Water
+  9106: Thames Water
+  9107: Welsh Water
+  9108: Wessex Water
+  9109: Yorkshire Water
+  9111: Bristol Water
+  9113: Cambridge Water
+  9117: South East Water
+  9118: SES Water
+  9120: Essex and Suffolk Water
+  9121: Affinity Water
+  9128: Portsmouth Water
+  9129: South Staffordshire Water
+  9132: Affinity Water
+  9133: Affinity Water
+  9139: Albion Water
+  7180: Sapphire Utility Solutions
+  7314: Veolia Water Outsourcing
+  7326: Independent Water Networks
+  7345: Thames Tideway Tunnel
+  7356: Leep Utilities Water
+  7380: Icosa Water
+  7558: Suez Advanced Solutions
+  7564: ESP Water
+
+gas:
+  10: Cadent Gas
+  7231: GTC
+  7260: ES Pipelines
+  7270: Southern Gas Networks
+  7271: Northern Gas Networks
+  7272: Wales and West Utilities
+  7294: Fulcrum Pipelines
+  7311: Last Mile Asset Management
+  7313: Indigo Pipelines
+  7348: Energy Assets Pipelines
+  7367: mua Gas
+  7374: Harlaxton Gas Networks
+  7383: Stark Infra-Gas
+  7397: National Gas Transmission
+
+power:
+  7001: Northern Powergrid
+  7002: Scottish and Southern Power Distribution
+  7003: National Grid Electricity Distribution
+  7004: UK Power Networks
+  7005: SP Electricity North West
+  7006: Northern Powergrid
+  7007: National Grid Electricity Distribution
+  7008: SP Manweb
+  7010: UK Power Networks
+  7011: National Grid Electricity Distribution
+  7012: National Grid Electricity Distribution
+  7015: National Grid Electricity Transmission
+  7019: SP Energy Networks
+  7269: Last Mile Electricity
+  7309: ESP Electricity
+  7342: Harlaxton Energy Networks
+  7357: Eclipse Power Networks
+  7359: Energy Assets Networks
+  7361: UK Power Distribution
+  7366: mua Electricity
+  7368: Fulcrum Electrical Assets
+  7394: Eclipse Power Distribution
+  7500: Optimal Power Networks
+  7506: Leep Utilities Electric
+  7555: Indigo Power
+  7557: EDF Energy Renewables
+  7560: Electricity Network Company
+  7561: Norfolk Vanguard West
+  7566: Orsted Hornsea Project Three
+  7569: Riverside Energy Park
+  7571: Stark Infra-Electric
+  7582: Independent Distribution Connection Specialists
+  7583: Advanced Electricity Networks
+  7591: Aurora Utilities
+  7598: East Anglia TWO
+  7710: Battery Box
+  7711: Melksham Calne Green
+  7725: Grid Line Power Networks
+  7729: Enso Green Holdings
+  8001: Connected Kerb
+  8002: Believ
+  8004: Zest
+  8005: TotalEnergies Charging Solutions
+  8006: Qwello
+  8008: Urban Fox
+
+telecoms:
+  30: BT
+  60: IPM Comms
+  7073: KCOM
+  7075: Colt
+  7076: Vodafone
+  7086: Verizon Business
+  7145: National Grid Electricity Distribution Telecoms
+  7160: Virgin Media
+  7182: O2
+  7183: Lumen Technologies
+  7225: Sky Telecommunications
+  7226: NWP Street
+  7230: Arelion
+  7235: Zayo
+  7241: Gamma Telecom
+  7244: Neos Networks
+  7245: Interoute
+  7248: Tata Communications
+  7250: EE
+  7251: WightFibre
+  7264: Three
+  7299: TalkTalk
+  7304: Geo
+  7307: euNetworks
+  7329: Gigaclear
+  7330: CityFibre
+  7332: Fibrewave Networks
+  7334: AQ
+  7335: Concept Solutions People
+  7336: Open Fibre Networks
+  7339: Trooli
+  7341: UK Broadband
+  7343: Glide Business
+  7349: Hyperoptic
+  7350: Broadband for the Rural North
+  7351: Grain
+  7352: Internet Connections
+  7353: NextGenAccess
+  7354: Arqiva
+  7355: Truespeed
+  7362: G.Network
+  7363: Wildcard
+  7364: Community Fibre
+  7365: Quickline
+  7369: County Broadband
+  7370: ITS Technology Group
+  7371: Cambridge Fibre Networks
+  7372: Airband
+  7373: Box Broadband
+  7375: toob
+  7376: Full Fibre
+  7377: IX Wireless
+  7378: Lightning Fibre
+  7379: Zzoomm
+  7381: Open Network Systems
+  7384: Swish Fibre
+  7386: Fibre and Wireless Networks
+  7387: Jurassic Fibre
+  7388: Netomnia
+  7389: Vorboss
+  7390: Telcom
+  7391: Internetty
+  7395: VX Fiber
+  7399: People's Fibre
+  7502: Optical Fibre Infrastructure
+  7503: Exascale
+  7504: My Fibre
+  7505: Ogi
+  7507: Voneus
+  7508: Cloud HQ Didcot Fibre
+  7509: Lit Fibre
+  7510: Connect Fibre
+  7511: Fusion Fibre Group
+  7513: Cellnex
+  7514: Secure Web Services
+  7515: Wildanet
+  7516: Vispa
+  7517: Orbital Net
+  7518: Digital Infrastructure
+  7519: Westnetworks Innovations
+  7521: Railsite Telecom
+  7522: NYnet
+  7523: MS3 Networks
+  7524: Lightspeed Networks
+  7525: Wessex Internet
+  7526: Upp
+  7527: Netomnia
+  7528: AllPoints Fibre Networks
+  7529: Spring Fibre
+  7531: Connexin
+  7533: Pine Media
+  7535: Boundless Networks
+  7537: Fibrus
+  7538: Grayshott Gigabit
+  7539: Freedom Fibre
+  7540: Exponential-e
+  7542: Ociusnet
+  7543: Hampstead Fibre
+  7544: Affinity Systems
+  7545: AJ Technologies
+  7546: YesFibre
+  7547: Boldyn Networks
+  7550: 1310 Ltd
+  7551: GoFibre
+  7552: AllPoints Fibre
+  7553: Global Reach Networks
+  7556: Open Infra
+  7562: nexfibre
+  7563: Boldyn Networks Infrastructure
+  7565: Runfibre
+  7567: Cornerstone
+  7568: Last Mile Telecom
+  7570: Wifinity
+  7572: Whyfibre
+  7575: ServerHouse
+  7576: X-Fibre
+  7584: Gigability
+  7586: Alncom
+  7587: UK Fibre Networks
+  7588: Freshwave
+  7589: WHP Telecoms
+  7590: JSM Group
+  7592: Quantum Communications
+  7594: Giggle Fibre
+  7705: Commsworld
+  7707: Shire Fibre
+
+other:
+  17: Heathrow Airport
+  7091: Esso
+  7093: Network Rail
+  7209: Vital Energi
+  7220: Environment Agency
+  7221: Royal Mail Property
+  7347: HS2
+  7534: Persimmon Homes
+  7579: E-volve Solutions
+  7595: SICOM
+  7716: Liverpool Bay CCS
+  7723: Jet Infrastructure
+
+# public bodies, shown alongside the councils rather than as companies. Councils themselves aren't
+# listed, since any code that runs a road is one
+roads:
+  7188: DfT Road Statistics
+  7215: Transport for Greater Manchester
+  7722: East Midlands Combined County Authority
+  9234: Transport for West Midlands
+  9235: West Yorkshire Metro
+  9236: South Yorkshire Mayoral Combined Authority
