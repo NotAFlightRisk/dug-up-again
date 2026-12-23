@@ -45,6 +45,10 @@ export function daysTo(month: string) {
 export const length = (metres: number) =>
   metres < 1000 ? `${number(metres)} m` : `${(metres / 1000).toFixed(1)} km`;
 
+/** "in Kent", or "run by National Highways" for the two that aren't a place */
+export const within = (council: string) =>
+  `${/^(National Highways|Transport for London)$/.test(council) ? 'run by' : 'in'} ${council}`;
+
 /** Capital first letter, for the values Street Manager spells in snake case */
 export const words = (value: string) => {
   const plain = value.replaceAll('_', ' ').toLowerCase();

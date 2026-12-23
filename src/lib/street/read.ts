@@ -169,7 +169,7 @@ export function headline({ openings, metres, rows }: Street) {
   const who =
     openings === 0
       ? council
-        ? `, and ${count(council, 'job', 'jobs')} by the council`
+        ? `, and ${count(council, 'job', 'jobs')} on the road itself`
         : ', just follow-up visits'
       : openings === 1
         ? `, by ${top.name}`

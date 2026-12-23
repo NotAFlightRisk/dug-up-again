@@ -33,6 +33,7 @@
     word-spacing: 0.12em;
     text-transform: uppercase;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .under {

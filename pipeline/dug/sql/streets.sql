@@ -37,7 +37,7 @@ with named as (
     case
       when n.council in ('11', '20') then coalesce(b.name, n.town, n.area)
       when n.council::int between 5000 and 5999 then c.name
-      else coalesce(n.town, n.area, c.name)
+      else coalesce(nullif(n.town, c.official), nullif(n.area, c.official), c.name)
     end as place,
     st_length(l.geom) as metres
   from named n

@@ -1,3 +1,5 @@
+import { within } from '../lib/format.ts';
+
 type Steps = number[];
 type Usual = { here: Steps; england: Steps };
 
@@ -12,7 +14,9 @@ function rank(steps: Steps, figure: number) {
 export function compare({ here, england }: Usual, figure: number, council: string) {
   const [local, wide] = [rank(here, figure), rank(england, figure)];
   const says = ({ way, share }: typeof local, where: string) =>
-    way === 'normal' ? `about normal for ${where}` : `${way} than ${share}% of streets in ${where}`;
+    way === 'normal'
+      ? `about normal for ${where}`
+      : `${way} than ${share}% of streets ${within(where)}`;
   if (local.way !== wide.way) return `${says(local, council)}, but ${says(wide, 'England')}.`;
   const rest = wide.way === 'normal' ? 'the rest of England' : `${wide.share}% in England`;
   return `${says(local, council)}, and ${rest}.`;

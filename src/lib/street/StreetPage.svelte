@@ -3,7 +3,7 @@
   import Masthead from '../components/Masthead.svelte';
   import Meta from '../components/Meta.svelte';
   import Nameplate from '../components/Nameplate.svelte';
-  import { count, length, said, streetPath } from '../format.ts';
+  import { count, length, said, streetPath, within } from '../format.ts';
   import { CARD_AT, INDEX_AT } from '../site.ts';
   import { headline, type Street } from './read.ts';
   import StreetLine from './StreetLine.svelte';
@@ -95,7 +95,7 @@
   {/if}
 
   <p class="onward">
-    {#if councilSlug}<a href="/council/{councilSlug}">The busiest streets in {council}</a>{/if}
+    {#if council}<a href="/council/{councilSlug}">The busiest streets {within(council)}</a>{/if}
     <a href="/about">What counts as a work</a>
     <a href="/about#wrong">Something here's wrong</a>
   </p>

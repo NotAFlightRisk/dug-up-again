@@ -21,3 +21,9 @@ test("the same as most streets isn't quieter than all of them", () => {
     'about normal for Kent, and the rest of England.'
   );
 });
+
+test("National Highways runs streets, as it isn't somewhere they can be in", () => {
+  expect(compare({ here: steps, england: steps }, 98, 'National Highways')).toBe(
+    'busier than 97% of streets run by National Highways, and 97% in England.'
+  );
+});

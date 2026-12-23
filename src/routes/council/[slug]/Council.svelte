@@ -6,7 +6,7 @@
   import Tally from '#lib/components/Tally.svelte';
   import { companyColumns, streetColumns } from '#lib/columns.ts';
   import { filtered } from '#lib/filtered.svelte.ts';
-  import { count, number, percent } from '#lib/format.ts';
+  import { count, number, percent, within } from '#lib/format.ts';
   import { live } from '#lib/live.ts';
   import type { CouncilPage } from '#lib/types.ts';
 
@@ -28,10 +28,10 @@
 </script>
 
 <Meta
-  title="Roadworks in {council.name}: the most dug up streets | Dug Up Again"
-  description="{number(
-    council.totals.all.all[0]?.[1] ?? 0
-  )} utility works in {council.name} since July 2020{top
+  title="Roadworks: the most dug up streets {within(council.name)} | Dug Up Again"
+  description="{number(council.totals.all.all[0]?.[1] ?? 0)} utility works on streets {within(
+    council.name
+  )} since July 2020{top
     ? `. The busiest street for its length is ${top[1]}`
     : ''}. See who digs, where, and how long it takes."
   path="/council/{slug}"
@@ -84,7 +84,7 @@
     <section>
       <h2>Who digs here</h2>
       <Table
-        caption="Utility companies by how many works they've had in {council.name}"
+        caption="Utility companies by how many works they've had on streets {within(council.name)}"
         columns={companyColumns}
         rows={companies}
         file="companies-{file}"
