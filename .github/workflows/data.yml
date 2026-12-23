@@ -18,6 +18,7 @@ concurrency:
 
 env:
   DUG_STORE: s3://dug-up-again-store
+  SENTRY_DSN: ${{ vars.PUBLIC_SENTRY_DSN }}
 
 jobs:
   fetch:
@@ -28,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        year: [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027]
+        year: [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -61,7 +62,6 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          SENTRY_DSN: ${{ vars.PUBLIC_SENTRY_DSN }}
         run: uv run --project pipeline --no-dev dug build --out out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
