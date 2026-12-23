@@ -1,14 +1,15 @@
-# Councils whose names the tidying can't get right, or whose code has changed hands
+# Councils whose names the tidying can't get right
 
 names:
   835: Isles of Scilly
   1355: County Durham
   1590: Southend-on-Sea
-  7398: New Ash Green Village Association
 
+# Codes that have changed, or that were never a council's, and the council they're in
 moved:
   430: 440
   7101: 5420
+  7398: 2275
 
 # split into new councils, which started counting from nought
 successors:
