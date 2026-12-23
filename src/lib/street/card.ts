@@ -57,31 +57,45 @@ function wrap(text: string, letters: number) {
 const cut = (text: string, letters: number) =>
   text.length > letters ? `${text.slice(0, letters - 1).trimEnd()}...` : text;
 
+/** How wide the nameplate's letters are, in ems. Any that aren't here are about 0.59 */
+const WIDTHS: [letters: string, ems: number][] = [
+  [' ', 0.15],
+  ["I'.,-/", 0.27],
+  ['()', 0.36],
+  ['EFJLSTZ0123456789', 0.51],
+  ['MW', 0.77]
+];
+const ems = (text: string) =>
+  [...text]
+    .map((letter) => WIDTHS.find(([letters]) => letters.includes(letter))?.[1] ?? 0.59)
+    .reduce((sum, width) => sum + width, 0);
+
 /** The nameplate, the count and the foot that every card has, around whatever's drawn in the middle */
 export function frame(
   { name, under, tally, rest }: Omit<Card, 'rows' | 'days'>,
   middle: string,
   font = ''
 ) {
-  const named = wrap(name.toUpperCase(), name.length > 30 ? 50 : 30);
-  const size = named.length > 1 ? 38 : 66;
-  const longest = Math.max(...named.map((line) => line.length)) * size * 0.51;
-  const plate = Math.max(longest, under.length * 12.5) + 60;
+  const named = wrap(name.toUpperCase(), 50);
+  const longest = Math.max(...named.map(ems));
+  const most = WIDTH - EDGE * 2;
+  const size = Math.min(named.length > 1 ? 38 : 66, (most - 56) / longest);
+  const plate = Math.max(longest * size, under.length * 13) + 56;
   const plated = named
     .map(
       (line, i) =>
         `<text x="${EDGE + 28}" y="${118 - (named.length - 1 - i) * 38}">${escape(line)}</text>`
     )
     .join('');
-  const wide = tally.length * 78 + 24;
-  const lines = wrap(rest, Math.floor((WIDTH - EDGE * 2 - wide) / 17.5));
+  const wide = ems(tally) * 152 + 30;
+  const lines = wrap(rest, Math.floor((most - wide) / 17.5));
   const text = lines
     .map(
       (line, i) =>
-        `<text x="${EDGE + wide}" y="${284 - (lines.length - 1) * 21 + i * 42}">${escape(line)}</text>`
+        `<text x="${(EDGE + wide).toFixed()}" y="${284 - (lines.length - 1) * 21 + i * 42}">${escape(line)}</text>`
     )
     .join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" font-family="Archivo" fill="${INK}">${font && `<style>@font-face{font-family:Archivo;src:url(${font});font-weight:100 900;font-stretch:62% 125%}</style>`}<rect width="100%" height="100%" fill="#fff"/><rect x="${EDGE}" y="44" width="${Math.min(plate, WIDTH - EDGE * 2)}" height="128" rx="10" fill="none" stroke="${INK}" stroke-width="5"/><g font-size="${size}" font-weight="700" font-stretch="condensed">${plated}</g><text x="${EDGE + 28}" y="154" font-size="25" font-weight="500">${escape(under)}</text><text x="${EDGE - 5}" y="322" font-size="152" font-weight="700" font-stretch="condensed">${tally}</text><g font-size="35" font-weight="500">${text}</g>${middle}<text x="${WIDTH - EDGE}" y="${HEIGHT - 26}" font-size="24" font-weight="700" text-anchor="end">dugup.peng.ly</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" font-family="Archivo" fill="${INK}">${font && `<style>@font-face{font-family:Archivo;src:url(${font});font-weight:100 900;font-stretch:62% 125%}</style>`}<rect width="100%" height="100%" fill="#fff"/><rect x="${EDGE}" y="44" width="${Math.min(plate, most).toFixed()}" height="128" rx="10" fill="none" stroke="${INK}" stroke-width="5"/><g font-size="${size.toFixed(1)}" font-weight="700" font-stretch="condensed">${plated}</g><text x="${EDGE + 28}" y="154" font-size="25" font-weight="500">${escape(under)}</text><text x="${EDGE - 5}" y="322" font-size="152" font-weight="700" font-stretch="condensed">${tally}</text><g font-size="35" font-weight="500">${text}</g>${middle}<text x="${WIDTH - EDGE}" y="${HEIGHT - 26}" font-size="24" font-weight="700" text-anchor="end">dugup.peng.ly</text></svg>`;
 }
 
 /** A council's card, with its busiest streets for their length */
@@ -133,7 +147,7 @@ export function card({ rows, days, ...head }: Card, font?: string) {
           return `<rect x="${at(from).toFixed(1)}" y="${(y + ROW - 2 - tall).toFixed(1)}" width="${width}" height="${tall.toFixed(1)}" ${paint}/>`;
         })
         .join('');
-      return `<g fill="${TYPES[type]}" stroke="${TYPES[type]}"><rect x="${EDGE}" y="${y}" width="${LABEL}" height="${ROW - 2}" stroke="none"/>${drawn}</g><g fill="#fff" font-weight="700"><text x="${EDGE + 14}" y="${y + 28}" font-size="20">${escape(cut(name, 19))}</text><text x="${left - 12}" y="${y + 29}" font-size="24" text-anchor="end">${tally}</text></g>`;
+      return `<g fill="${TYPES[type]}" stroke="${TYPES[type]}"><rect x="${EDGE}" y="${y}" width="${LABEL}" height="${ROW - 2}" stroke="none"/>${drawn}</g><g fill="#fff" font-weight="700"><text x="${EDGE + 14}" y="${y + 28}" font-size="20" font-stretch="condensed">${escape(cut(name, 21))}</text><text x="${left - 12}" y="${y + 29}" font-size="24" text-anchor="end">${tally}</text></g>`;
     })
     .join('');
   const more = rows.length - shown.length;

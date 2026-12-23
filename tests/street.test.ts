@@ -1,5 +1,6 @@
+import { Resvg } from '@resvg/resvg-js';
 import { expect, test } from 'vitest';
-import { card } from '../src/lib/street/card.ts';
+import { card, WIDTH } from '../src/lib/street/card.ts';
 import { headline, read } from '../src/lib/street/read.ts';
 import type { RawStreet, RawWork } from '../src/lib/types.ts';
 
@@ -71,4 +72,21 @@ test("the picture is safe with an ampersand, and doesn't squeeze in every compan
   });
   expect(svg).not.toMatch(/&(?!#)/);
   expect(svg).toContain('and 2 more');
+});
+
+test('a long name stays inside the picture', () => {
+  const name = 'A4103 from Moorend Wychend Road to Grove Farm Road';
+  const drawing = card({
+    name,
+    under: 'Eggleton',
+    tally: '55',
+    rest: 'works',
+    rows: [],
+    days: 2344
+  });
+  const font = { fontFiles: ['scripts/fonts/archivo-bold-condensed.ttf'], loadSystemFonts: false };
+  const { x, width } = new Resvg(drawing.replace(/<rect width="100%".*?>/, ''), {
+    font
+  }).getBBox()!;
+  expect(x + width).toBeLessThan(WIDTH - 50);
 });
